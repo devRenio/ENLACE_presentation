@@ -904,12 +904,13 @@
     }
 
     /* Atmospheric Closing Photo Cover (s15) */
-    .slide-cover-bg { position: relative; overflow: hidden; }
+    .slide-cover-bg { overflow: hidden; }
     .slide-cover-bg .cover-bg-img {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
       opacity: 0.22; filter: blur(1px); z-index: 0;
     }
-    .slide-cover-bg > *:not(.cover-bg-img) { position: relative; z-index: 1; }
+    .slide-cover-bg > *:not(.cover-bg-img):not(.psst-badge) { position: relative; z-index: 1; }
+    .slide-cover-bg .psst-badge { position: absolute; top: 62px; right: 82px; z-index: 2; }
 
   
     /* === Pure Visual Logic & Zero-Wall-of-Text Upgrade === */
@@ -1099,6 +1100,36 @@
       font-size: 16.5px; font-weight: 800; color: var(--text-sub); line-height: 1.4;
       padding-top: 12px; border-top: 1px solid #EFECE6;
     }
+
+  
+    /* === Optical Vertical-Middle Alignment (Balanced Top & Bottom) === */
+    .slide:not(.slide-cover) { padding: 56px 82px 62px; }
+    .slide:not(.slide-cover) .slide-title { margin-bottom: 14px; }
+    .slide-body-mid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-bottom: 30px;
+      min-height: 0;
+    }
+    .slide-body-mid > .vis-split,
+    .slide-body-mid > .vis-split-rev,
+    .slide-body-mid > .vl-pain-grid,
+    .slide-body-mid > .vl-pipe-row,
+    .slide-body-mid > .vl-gtm-flow,
+    .slide-body-mid > .vl-rm-steps,
+    .slide-body-mid > .split-left-wide,
+    .slide-body-mid > .split-right-wide,
+    .slide-body-mid > .team-grid-full {
+      margin-top: 0 !important;
+    }
+    .vis-photo-card { min-height: 360px; max-height: 400px; }
+    .vl-pain-card { min-height: 345px; }
+    .vl-pipe-node { min-height: 310px; }
+    .vl-gtm-card { min-height: 270px; }
+    .team-grid-full { flex: none; grid-template-rows: auto auto; gap: 20px; }
+    .team-card-clean { padding: 24px 24px; }
 
   </style>
 </head>
@@ -1763,21 +1794,21 @@
           "kpi": "MAU 400",
           "title": "안양대 MVP 베타",
           "color": "#BE123C",
-          "h": 210
+          "h": 195
         },
         {
           "kicker": "PHASE 2",
           "kpi": "결제 자동화",
           "title": "등록비 수익화 정착",
           "color": "#1D4ED8",
-          "h": 260
+          "h": 245
         },
         {
           "kicker": "PHASE 3",
           "kpi": "307.2만 명+",
           "title": "전국 · 글로벌 확장",
           "color": "#141B29",
-          "h": 310
+          "h": 295
         }
       ],
       "fundingBar": [
@@ -1927,7 +1958,7 @@
       }
 
       function renderTamSamSomSvg() {
-        return `<svg viewBox="0 0 420 350" width="100%" height="350" role="img" aria-label="TAM SAM SOM 시장 규모 다이어그램">
+        return `<svg viewBox="0 0 420 350" width="100%" height="360" role="img" aria-label="TAM SAM SOM 시장 규모 다이어그램">
           <circle cx="210" cy="175" r="158" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
           <text x="210" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">TAM · 전세계 대학생</text>
           <text x="210" y="74" text-anchor="middle" font-size="19" font-weight="900" fill="#141B29">2.69억 명 · 연 2.15조</text>
@@ -2051,7 +2082,7 @@
               <div class="vl-big-lbl">${esc(n.label)}</div>
             </div>`).join('');
           body = `${header}<div class="vis-split" style="margin-top:8px;">
-            <div class="vis-photo-card" style="min-height:430px;">
+            <div class="vis-photo-card" style="min-height:360px;">
               <img src="${esc(sl.photo)}" alt="캠퍼스 배경 이미지" />
               <div class="vis-photo-cap">
                 <span class="vis-photo-cap-tag">${esc(sl.photoTag)}</span>
@@ -2086,7 +2117,7 @@
               <div class="vl-sol-word">${esc(c.word)}</div>
             </div>`).join('');
           body = `${header}<div class="vis-split" style="margin-top:8px;">
-            <div class="vis-photo-card" style="background:#F8F6F3;min-height:430px;">
+            <div class="vis-photo-card" style="background:#F8F6F3;min-height:360px;">
               <img src="${esc(sl.photo)}" alt="ENLACE 핵심 솔루션 비주얼" />
               <div class="vis-photo-cap">
                 <span class="vis-photo-cap-tag">${esc(sl.photoTag)}</span>
@@ -2166,7 +2197,7 @@
             </div>
           </div>`;
         } else if (sl.layout === 'vl-bm-sim') {
-          body = `${header}<div class="split-right-wide" style="align-items:center;margin-top:6px;">
+          body = `${header}<div class="split-right-wide" style="align-items:center;margin-top:0;">
             <div class="vl-cost-hero">
               <div style="font-size:12.5px;font-weight:900;color:#FDA4AF;letter-spacing:0.08em;">MONTHLY FIXED COST · MAU 400</div>
               <div class="vl-cost-big">10.2만 원</div>
@@ -2231,7 +2262,11 @@
           body = `${header}<div class="team-grid-full">${cards}</div>`;
         }
 
-        const coverCls = (sl.layout === 'cover' || sl.layout === 'cover-photo') ? (' slide-cover' + (sl.layout === 'cover' ? ' no-photo' : '')) : '';
+        const isCover = (sl.layout === 'cover' || sl.layout === 'cover-photo');
+        if (!isCover && body.startsWith(header)) {
+          body = `${header}<div class="slide-body-mid">${body.slice(header.length)}</div>`;
+        }
+        const coverCls = isCover ? (' slide-cover' + (sl.layout === 'cover' ? ' no-photo' : '')) : '';
         return `<section class="slide${dark ? ' dark' : ''}${coverCls}${extraCls}${idx === 0 ? ' active' : ''}">${psstHtml}${body}${footerMark}</section>`;
       }
 
